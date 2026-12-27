@@ -89,11 +89,3 @@ number too big?
 
 **Next case:** someone is missing from a list of parties, and the query looks
 perfectly fine.
-
----
-
-*For the tutor. Cracked when: they show that a party's row repeats once per
-vote, and the fix sums `parties` without the join (or before it) for active
-parties only. `DISTINCT` is the tempting wrong fix: `sum(DISTINCT seats)` adds
-two equal-sized parties once. Let them try it, and let the total show it.
-Checked numbers and spoilers: `../tutor-notes.md`.*

@@ -10,6 +10,9 @@ numbers grow over time, so re-check them on the student's own database.
   (`active_until IS NULL`) sum to exactly 150. All parties sum to 189
   (GroenLinks-PvdA and NSC keep their old seat counts). `sum(DISTINCT seats)`
   gives 132 over all parties: the tempting wrong fix, visibly wrong.
+  Cracked when they show that a party's row repeats once per vote, and sum
+  `parties` without the join, active parties only. If they reach for
+  `DISTINCT`, let them; the total shows why it fails.
 - **Case 2:** 50PLUS exists twice. The active row (2 seats, from 2025-11-12)
   has zero votes; all its votes hang on the *old* row (inactive since 2021, 0
   seats). An error in the official data. An active-parties join loses them

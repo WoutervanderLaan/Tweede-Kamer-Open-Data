@@ -108,7 +108,8 @@ making one, answer: *what does this let them see that words don't?*
 - **Tutor:** session files (`milestones/<n>/sessions/`; use
   `milestones/1-real-votes/sessions/01-too-many-seats.md` as the template),
   `visuals/`, `tools/`, these course files. Write one or two sessions ahead,
-  not more; adjust to how the last one went.
+  not more; adjust to how the last one went. Answers and checked numbers go in
+  `milestones/<n>/tutor-notes.md`, never in a session file.
 - **Student:** all solutions. SQL in `milestones/<n>/queries/`, optional notes
   in `milestones/<n>/notes/`, all product code in `capstone/`.
 - `phases/` is the archive of the course before 2026-12-27. Don't add to it.
