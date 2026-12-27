@@ -3,15 +3,15 @@
 ## Position
 
 - **Milestone 1: Real votes.** Nothing done yet; everything is ready to start.
-- **Next:** case 1,
-  `milestones/1-real-votes/sessions/01-too-many-seats.md`.
+- **Next:** case 0,
+  `milestones/1-real-votes/sessions/00-start-it-yourself.md`, then case 1.
 - **Finish line:** a heatmap of which parties vote together, and one broken
   query repaired.
 
 ## Next session: first thing to do
 
-`make up`, then `make votes` (a minute or two, once). While it loads, open
-`visuals/joins-are-threads.html`. Then crack case 1.
+Start Docker on your Mac and open case 0. You type the `docker compose` commands
+yourself.
 
 ## The story so far
 
@@ -60,3 +60,4 @@ is the cold-start hook for the following session.)*
 | 2026-09-16 | ~1 | **Phase 0 gate passed** on cold retake: full stack recited, three "what breaks" follow-ups (nginx dies / Postgres dies / app `kill -9`). Two defects queued: request stops at the *kernel* when nothing listens; return path doesn't close keep-alive connections. Review: "logged in" passed → 2, FK direction passed cold (verified with live `EXPLAIN ANALYZE`) → 2. **Phase 1 open.** | Review 3 items, then tutor writes and starts Module 1.1 exercise 01 |
 | 2026-09-26 | — | *Course revision, no study.* Student reported too little theory before questions. Changes: every exercise section now opens with a primer (1.1 rewritten as the template); questions labelled 🔮 guess / ✅ check; signposts before question runs; student questions answered when asked; grading on substance, with gate rubric written up front; review queue limited to taught, on-path concepts (two networking items → `final`). Rules in `CLAUDE.md` 3–8. | Answer junction-table question; Primer A, then 1.1 Q2 |
 | 2026-12-27 | — | *Course restructured, no study.* Student: pace too slow, format felt like a quiz, wants visuals. Now four milestones (~60 h) built around the voting tracker, sessions as cases on real data, one practical finish line per milestone, no recall test after a break, review ideas tied to the work instead of due dates. Added `visuals/`, `make votes` and case 1. Module 1.1 stops here; its NULL material returns inside the cases. | Case 1: the parliament with too many seats |
+| 2026-12-27 | — | *No study.* Student wants to set up and run the whole backend themselves. Added case 0: Docker by hand. Phone use discussed: visuals and short SQL; setup on the Mac. | Case 0: start the database yourself |

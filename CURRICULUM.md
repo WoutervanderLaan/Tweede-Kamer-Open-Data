@@ -11,7 +11,7 @@ project needs it, and you see it before you read it.
 | Milestone | You end up with | Hours |
 | --- | --- | --- |
 | 0. Orientation | ✅ passed 2026-09-16 | done |
-| 1. Real votes | A heatmap: which parties vote together? | ~12 |
+| 1. Real votes | A heatmap: which parties vote together? | ~13 |
 | 2. Your database | Your own schema, filled by your own Python importer | ~18 |
 | 3. Your API | Endpoints a React Native app can call, fast and tested | ~20 |
 | 4. Live | A public URL you know how to operate | ~12 |
@@ -28,12 +28,13 @@ writes for you.
 
 ---
 
-## Milestone 1: Real votes (~12 h)
+## Milestone 1: Real votes (~13 h)
 
 You start with real votes, already loaded (`make votes`). You write raw SQL.
 
 | # | The case | What you need to crack it |
 | --- | --- | --- |
+| 0 | **What did `make up` do?** Start the database by hand, then break it. | Images, containers, volumes, ports |
 | 1 | **The parliament with too many seats.** A query says the 150-seat chamber is far bigger. | Joins as threads, NULL with a meaning |
 | 2 | **The silent party.** Someone is missing from the list. Who, and why? | LEFT JOIN, ON vs WHERE |
 | 3 | **Photo finish.** Find the closest votes of the year. | GROUP BY, `FILTER`, HAVING |
@@ -44,7 +45,7 @@ You start with real votes, already loaded (`make votes`). You write raw SQL.
 | 9 | **The heatmap.** Your query, drawn. The tutor supplies the renderer. | — |
 | 10 | **Your own question** about parliament. | Everything above |
 
-**Visuals:** joins as threads · grouping as sorting post into pigeonholes ·
+**Visuals:** Docker as a hotel · joins as threads · grouping as sorting post into pigeonholes ·
 the self-join as a tournament table.
 
 **Finish line:** the heatmap exists, and you can explain why its numbers are

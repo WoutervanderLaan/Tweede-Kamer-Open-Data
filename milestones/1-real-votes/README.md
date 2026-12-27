@@ -3,7 +3,7 @@
 **You're building:** a heatmap that shows which parties vote together, from
 real votes. The list of cases is in `CURRICULUM.md`.
 
-- `sessions/`: one case per file, 45–60 minutes each. Start with `01`.
+- `sessions/`: one case per file, 45–60 minutes each. Start with `00`.
 - `queries/`: your SQL, one file per case.
 - `notes/`: optional.
 

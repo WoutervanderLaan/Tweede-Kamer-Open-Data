@@ -6,6 +6,15 @@ Checked on the live API, 2026-12-27, default load (motions since 2025-12-01):
 60 parties, 6,046 motions, 11,736 decisions, 94,271 votes, ~70 seconds. The
 numbers grow over time, so re-check them on the student's own database.
 
+- **Case 0** (run in a cloud sandbox 2026-12-27): first seed ~2 minutes. The
+  student's Mac seeded in August 2026, so they should see "Skipping
+  initialization" (init scripts only run on an empty volume); a fresh machine
+  seeds instead. Their table survives `down` and `up`. The clash in step 5
+  fails with a "failed to bind host port" style error ("address already in
+  use" or "port is already allocated"); `docker compose up -d` without the
+  variable fixes it. Lines outside the hotel picture: `command`, `shm_size`,
+  `healthcheck`, `environment`, and the read-only `db/init` mount (a folder
+  from the street, not a locker).
 - **Case 1:** the colleague's query gives 876,624. Active parties
   (`active_until IS NULL`) sum to exactly 150. All parties sum to 189
   (GroenLinks-PvdA and NSC keep their old seat counts). `sum(DISTINCT seats)`
