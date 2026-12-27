@@ -62,7 +62,7 @@ const copy = (table, rows) =>
 
 psql("gym", ["-c", "SELECT 1"]); // fail early, before the slow part
 
-console.log(`Fetching motions since ${SINCE} (this can take a few minutes)`);
+console.log(`Fetching motions since ${SINCE} (this takes a minute or two)`);
 const parties = await fetchAll("Fractie", { $filter: "Verwijderd eq false" });
 const cases = await fetchAll("Zaak", {
   $filter: `Verwijderd eq false and Soort eq 'Motie' and GestartOp ge ${SINCE}T00:00:00Z`,

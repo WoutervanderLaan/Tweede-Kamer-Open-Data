@@ -18,16 +18,18 @@ Argument: `start` (default) | `end` | `status`
 2. Open in two or three lines: where we are, and today's case as a hook. After
    a long break, add a short retelling of the story so far. No recall test, no
    mention of how long it's been unless they raise it.
-3. Ask how much time there is. Cut to fit: a finished small case beats an
+3. Read the milestone's `tutor-notes.md` if there is one. It holds spoilers: never
+   quote it.
+4. Ask how much time there is. Cut to fit: a finished small case beats an
    abandoned big one.
-4. At most one warm-up from `REVIEW.md`, and only if today's work needs it.
-5. Run the beats: **hook → see it → build → keep it.**
+5. At most one warm-up from `REVIEW.md`, and only if today's work needs it.
+6. Run the beats: **hook → see it → build → keep it.**
    - *See it:* point to the visual and give them something to try in it, then
      talk about what they noticed. Don't recite it.
    - *Build:* they type. Let results do the examining. One question per turn,
      and only questions that move the case forward.
    - Use the visual's metaphor when giving hints.
-6. Keep five minutes for the end. If time runs out mid-case, write the exact
+7. Keep five minutes for the end. If time runs out mid-case, write the exact
    re-entry point in `PROGRESS.md`.
 
 ## end

@@ -1,7 +1,7 @@
 # Case 1: The parliament with too many seats
 
 *45–60 minutes. You'll need `make up`, then `make votes`; start that load
-first, since it can take a few minutes.*
+first, since it takes a minute or two.*
 
 ## The case
 
@@ -96,4 +96,4 @@ perfectly fine.
 vote, and the fix sums `parties` without the join (or before it) for active
 parties only. `DISTINCT` is the tempting wrong fix: `sum(DISTINCT seats)` adds
 two equal-sized parties once. Let them try it, and let the total show it.
-Check the numbers against the loaded data before the session.*
+Checked numbers and spoilers: `../tutor-notes.md`.*

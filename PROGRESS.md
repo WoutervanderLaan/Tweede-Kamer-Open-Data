@@ -10,7 +10,7 @@
 
 ## Next session: first thing to do
 
-`make up`, then `make votes` (a few minutes, once). While it loads, open
+`make up`, then `make votes` (a minute or two, once). While it loads, open
 `visuals/joins-are-threads.html`. Then crack case 1.
 
 ## The story so far

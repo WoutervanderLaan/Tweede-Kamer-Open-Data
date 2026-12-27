@@ -9,7 +9,7 @@ real votes. The list of cases is in `CURRICULUM.md`.
 
 ```sh
 make up          # start the database
-make votes       # load real motions and votes (a few minutes, needs Node 18+)
+make votes       # load real motions and votes (a minute or two, needs Node 18+)
 make votes-psql  # start asking questions
 ```
 
