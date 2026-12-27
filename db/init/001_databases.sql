@@ -2,10 +2,10 @@
 -- db/init/ execute in filename order). To re-run everything from scratch:
 -- `make reset`.
 
--- Your database. Empty on purpose: you design what goes in it (Module 1.6).
+-- Your database. Empty on purpose: you design what goes in it (milestone 2).
 CREATE DATABASE capstone;
 
--- Query statistics extension, used from Module 1.7 onward.
+-- Query statistics extension, used from milestone 3 onward.
 \connect gym
 CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
 

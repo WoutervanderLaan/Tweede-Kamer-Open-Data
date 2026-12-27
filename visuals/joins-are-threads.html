@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joins are threads</title>
+<meta name="claude:search" content="An interactive explainer of SQL joins that draws every match as a coloured thread between two rows of cards. Switch between JOIN and LEFT JOIN, move a condition between ON and WHERE, and hand loans to other books to see rows multiply, vanish or go NULL. Marigold stage with books on the left and loans on the right.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1710);--ink:light-dark(#1b1a2b,#f6f0df);--soft:light-dark(#5a586b,#bdb59f);--line:light-dark(#d9d7e0,#4a4433);--code:light-dark(#f3f1f7,#282317)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px}
+p{margin:.6em 0;max-width:64ch}
+header{padding-block:28px 20px}
+pre{overflow-x:auto;margin:0}code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:8px 16px;border:2px solid #1b1a2b;border-radius:8px;background:transparent;color:#1b1a2b;cursor:pointer}
+button[aria-pressed=true]{background:#1b1a2b;color:#fff}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #1f3fd1;outline-offset:2px}
+.stage{background:#ffc83d;color:#1b1a2b;padding-block:18px 24px}
+.tabs,.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.story{min-height:9.5em;padding-top:14px}.story p{margin:.4em 0}.story h2{margin-bottom:6px}
+.ctl{align-items:center;margin-bottom:12px}.ctl span{font-weight:600;margin-right:2px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-right:14px}
+#cloth{display:block;width:100%;height:400px;touch-action:manipulation}
+#cloth text{font-family:Figtree,system-ui,sans-serif;fill:#1b1a2b}
+.loan{cursor:pointer}
+.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;padding-block:28px}
+.out pre{background:var(--code);padding:16px;border-radius:8px;line-height:1.6}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:600}
+td:first-child::before{content:"";display:inline-block;width:18px;height:5px;border-radius:3px;background:var(--c);margin-right:8px;vertical-align:middle}
+.nul{color:var(--soft);font-style:italic}
+.sum{display:flex;flex-wrap:wrap;gap:8px 32px;margin-bottom:10px}.sum b{font:700 38px/1 Gabarito,system-ui,sans-serif;display:block}
+.two{background:#1f3fd1;color:#fff;padding-block:clamp(32px,5vw,56px)}
+.two svg{width:100%;max-width:760px;height:auto;display:block;margin-top:18px}
+.keep{padding-block:clamp(32px,5vw,56px)}
+.keep dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:22px 0}.keep dt{font:700 22px/1.15 Gabarito,system-ui,sans-serif}.keep dd{margin:6px 0 0}
+@media(max-width:720px){.out,.keep dl{grid-template-columns:minmax(0,1fr)}.story{min-height:13em}}
+.go{stroke-dasharray:1;stroke-dashoffset:1;animation:tie .5s ease-out forwards}
+@keyframes tie{to{stroke-dashoffset:0}}
+.pop{opacity:0;animation:pop .25s ease-out forwards}@keyframes pop{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.go,.pop{animation:none;stroke-dashoffset:0;opacity:1}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1>Joins are threads</h1>
+<p>Picture two rows of cards pinned to a wall. A join ties a thread between every pair that matches. <strong>The result has one row per thread</strong>, not one per card. Nearly every join surprise follows from that.</p>
+</header>
+
+<section class="stage"><div class="wrap">
+<div class="tabs" id="tabs" role="group" aria-label="Scenes"></div>
+<div class="story" id="story" aria-live="polite"></div>
+<div class="ctl">
+<div class="grp"><button id="j-inner" data-k="join" data-v="inner">JOIN</button><button id="j-left" data-k="join" data-v="left">LEFT JOIN</button></div>
+<div class="grp"><span>status = 'out'</span><button id="c-none" data-k="cond" data-v="none">Not used</button><button id="c-on" data-k="cond" data-v="on">In ON</button><button id="c-where" data-k="cond" data-v="where">In WHERE</button></div>
+<button id="replay">Tie again</button>
+</div>
+<svg id="cloth" role="img" aria-label="Books on the left, loans on the right, one thread per matching pair"></svg>
+<p style="margin-bottom:0">Tap a loan to hand it to the next book.</p>
+</div></section>
+
+<section class="wrap out">
+<div><pre id="sql"></pre><p id="why"></p></div>
+<div><div class="sum" id="sum"></div><table><thead><tr><th>title</th><th>copies</th><th>borrower</th><th>status</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<section class="two"><div class="wrap">
+<h2>Some tables are made of thread</h2>
+<p>A member borrows many books, and a book goes to many members. That can't fit in a column on either side, so each pairing gets a row of its own. A table like this is called a <strong>junction table</strong>: picture every row as a piece of string with two ends.</p>
+<svg viewBox="0 0 760 250" role="img" aria-label="Three books and three members connected by four strings; each string is one row in the loans table">
+<g fill="none" stroke-width="6" stroke-linecap="round" stroke="#ffc83d"><path d="M190 50C340 50 420 50 570 50"/><path d="M190 50C340 50 420 125 570 125"/><path d="M190 125C340 125 420 50 570 50"/><path d="M190 200C340 200 420 200 570 200"/></g>
+<g fill="#fff"><rect x="20" y="24" width="170" height="52" rx="6"/><rect x="20" y="99" width="170" height="52" rx="6"/><rect x="20" y="174" width="170" height="52" rx="6"/><rect x="570" y="24" width="170" height="52" rx="6"/><rect x="570" y="99" width="170" height="52" rx="6"/><rect x="570" y="174" width="170" height="52" rx="6"/></g>
+<g fill="#1b1a2b" font-family="Gabarito,system-ui,sans-serif" font-size="30" font-weight="700" text-anchor="middle"><text x="105" y="58">Dune</text><text x="105" y="133">Emma</text><text x="105" y="208">Ulysses</text><text x="655" y="58">Ann</text><text x="655" y="133">Bob</text><text x="655" y="208">Cem</text></g>
+<g fill="#fff" font-family="Figtree,system-ui,sans-serif" font-size="27" text-anchor="middle"><text x="380" y="30">4 strings = 4 rows</text><text x="380" y="240">(book_id, member_id)</text></g>
+</svg>
+<p>Things that belong to the <em>pairing</em> live on the string. A due date isn't about Dune or about Ann. It's about Ann having Dune.</p>
+</div></section>
+
+<section class="wrap keep">
+<h2>What to picture when you write one</h2>
+<dl>
+<div><dt>Count threads, not cards</dt><dd>Before running a join, ask how many threads can leave one card on the left. More than one means its values repeat.</dd></div>
+<div><dt>ON ties, WHERE cuts</dt><dd>ON decides which threads exist. LEFT JOIN then gives bare cards a loose one. WHERE comes last, with scissors.</dd></div>
+<div><dt>Only true survives</dt><dd>A loose thread ends in NULL. Is NULL equal to 'out'? SQL answers "unknown", and WHERE keeps only what is true.</dd></div>
+</dl>
+<h3>If you think in TypeScript</h3>
+<pre style="background:var(--code);padding:16px;border-radius:8px;margin-top:10px">books.flatMap(b =&gt;
+  loans
+    .filter(l =&gt; l.book_id === b.id)   // ON
+    .map(l =&gt; ({ ...b, ...l }))        // one row per thread
+)</pre>
+<p>It's <code>flatMap</code>, not <code>map</code>: one book can give you zero, one or many rows.</p>
+<h3 style="margin-top:28px">Where the picture stops being true</h3>
+<p>The threads tell you <em>what</em> comes back, not <em>how</em> Postgres finds it. It rarely compares every pair; it may build a hash table or walk an index instead. The rows also come back in no promised order. You'll meet the "how" when you make slow queries fast.</p>
+</section>
+
+<script>{
+const $=i=>document.getElementById(i);
+const books=[{t:'Dune',n:4,c:'#c4143c'},{t:'Emma',n:2,c:'#1f3fd1'},{t:'Ulysses',n:3,c:'#0b6b4f'}];
+const loans=[{who:'Ann',s:'returned'},{who:'Bob',s:'out'},{who:'Cem',s:'out'},{who:'Dia',s:'returned'}];
+const home=[0,0,0,1];
+const scenes=[
+{n:'Tie',h:'Every match gets a thread',p:'Dune was borrowed three times, so three threads leave its card and it appears in three rows. Ulysses was never borrowed. No thread, no row, and no warning.',join:'inner',cond:'none'},
+{n:'Swell',h:'Why totals swell',p:'The library owns 9 books: 4 + 2 + 3. Now add up copies along the threads: 4 + 4 + 4 + 2 = 14. Each thread carries a full copy of its card, so Dune is counted three times. Hand Dia’s loan to Dune and watch the total climb while the library buys nothing.',join:'inner',cond:'none'},
+{n:'Loose end',h:'LEFT JOIN leaves no card bare',p:'Any left card without a thread now gets a loose one, tied to nothing. That nothing is NULL. Ulysses is back in the result. Find the loose threads and you’ve found the books nobody borrowed.',join:'left',cond:'none'},
+{n:'Cut',h:'ON ties, WHERE cuts',p:'You want every book, with its current loans. With the condition in WHERE, the loose threads get snipped too, and two books vanish. Switch it to ON: returned loans are never tied, Emma goes bare and gets a loose thread, and all three books stay.',join:'left',cond:'where'}];
+let st={scene:0,join:'inner',cond:'none',own:[...home]};
+const threads=()=>books.flatMap((b,bi)=>{
+  const m=loans.map((l,li)=>({bi,li})).filter(x=>st.own[x.li]===bi&&(st.cond!=='on'||loans[x.li].s==='out'));
+  return m.length||st.join==='inner'?m:[{bi,li:null}];
+}).map(x=>({...x,cut:st.cond==='where'&&(x.li===null||loans[x.li].s!=='out')}));
+function draw(anim){
+  const svg=$('cloth'),W=svg.clientWidth||700,H=400,cw=Math.min(190,W*.31),rx=W-cw;
+  const by=i=>70+i*125,ly=i=>52+i*95,T=threads(),a=(i,k=0)=>anim?`style="animation-delay:${i*.28+k}s"`:'',g=anim?'go':'',p=anim?'pop':'';
+  const used=books.map(()=>0),tot=books.map((_,i)=>T.filter(t=>t.bi===i).length);
+  let s='';
+  T.forEach((t,i)=>{
+    const c=books[t.bi].c,y0=by(t.bi)+(used[t.bi]++-(tot[t.bi]-1)/2)*14,x0=cw,mid=(cw+rx)/2;
+    const path=d=>`<path d="${d}" fill="none" stroke="#1b1a2b" stroke-opacity=".18" stroke-width="6" stroke-linecap="round" transform="translate(2 4)" pathLength="1" class="${g}" ${a(i)}/><path d="${d}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" pathLength="1" class="${g}" ${a(i)}/>`;
+    if(t.li===null){
+      const e=x0+(rx-x0)*.42;
+      if(t.cut)s+=path(`M${x0} ${y0}q${(e-x0)*.3} 0 ${(e-x0)*.36} 30`);
+      else s+=path(`M${x0} ${y0}C${x0+(e-x0)*.5} ${y0-26} ${x0+(e-x0)*.5} ${y0+30} ${e-26} ${y0+8}`)+`<g class="${p}" ${a(i,.4)}><circle cx="${e}" cy="${y0+8}" r="24" fill="#ffc83d" stroke="#1b1a2b" stroke-width="2" stroke-dasharray="4 4"/><text x="${e}" y="${y0+13}" font-size="13" font-weight="600" text-anchor="middle">NULL</text></g>`;
+    }else{
+      const y1=ly(t.li);
+      if(t.cut){const q=(rx-x0)*.2;s+=path(`M${x0} ${y0}q${q} 0 ${q*1.3} 26`)+path(`M${rx} ${y1}q${-q} 0 ${-q*1.3} 26`)}
+      else s+=path(`M${x0} ${y0}C${mid} ${y0} ${mid} ${y1} ${rx} ${y1}`);
+    }
+  });
+  const card=(x,y,w,h,c)=>`<rect x="${x+3}" y="${y+4}" width="${w}" height="${h}" rx="6" fill="#1b1a2b" opacity=".22"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#fff"/>${c?`<rect x="${x}" y="${y}" width="10" height="${h}" rx="4" fill="${c}"/>`:''}`;
+  books.forEach((b,i)=>{const y=by(i)-34;s+=card(0,y,cw,68,b.c)+`<text x="20" y="${y+30}" font-size="19" font-weight="600">${b.t}</text><text x="20" y="${y+52}" font-size="14">${b.n} copies</text>`});
+  loans.forEach((l,i)=>{const y=ly(i)-30,c=books[st.own[i]].c;s+=`<g class="loan" data-i="${i}" tabindex="0" role="button" aria-label="${l.who}, borrowed ${books[st.own[i]].t}, ${l.s}. Hand to next book">${card(rx-3,y,cw,60)}<circle cx="${rx+cw-20}" cy="${y+18}" r="6" fill="${c}"/><text x="${rx+10}" y="${y+26}" font-size="18" font-weight="600">${l.who}</text><text x="${rx+10}" y="${y+47}" font-size="14">${l.s}</text></g>`});
+  svg.innerHTML=s;
+  const R=T.filter(t=>!t.cut),sum=R.reduce((n,t)=>n+books[t.bi].n,0),nul='<span class="nul">NULL</span>';
+  $('rows').innerHTML=R.map((t,i)=>{const b=books[t.bi],l=loans[t.li];return`<tr class="${p}" ${a(i,.3)}><td style="--c:${b.c}">${b.t}</td><td>${b.n}</td><td>${l?l.who:nul}</td><td>${l?l.s:nul}</td></tr>`}).join('');
+  $('sum').innerHTML=`<div><b>${R.length}</b>rows</div><div><b>${sum}</b>sum(copies)</div><div><b>9</b>copies the library owns</div>`;
+  $('sql').textContent=`SELECT b.title, b.copies, l.borrower, l.status\nFROM books b\n${st.join==='left'?'LEFT JOIN':'JOIN'} loans l\n  ON l.book_id = b.id${st.cond==='on'?"\n AND l.status = 'out'":''}${st.cond==='where'?"\nWHERE l.status = 'out'":''};`;
+  const gone=books.filter((_,i)=>!R.some(t=>t.bi===i)).map(b=>b.t);
+  $('why').textContent=(gone.length?`Missing from the result: ${gone.join(' and ')}. `:'Every book is in the result. ')+(sum===9?(gone.length?'The total says 9, but only by luck: some books are missing and others repeat.':'The total is right, because each book has exactly one thread.'):`The total is off by ${Math.abs(sum-9)}. To add up books, sum them before you tie anything, or squash loans to one row per book first.`);
+  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k]===b.dataset.v));
+}
+function scene(){
+  const s=scenes[st.scene];
+  $('story').innerHTML=`<h2>${s.h}</h2><p>${s.p}</p>`;
+  $('tabs').innerHTML=scenes.map((x,i)=>`<button id="s-${i}" data-s="${i}" aria-pressed="${i===st.scene}">${x.n}</button>`).join('');
+}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=+b.dataset.s;st={scene:i,join:scenes[i].join,cond:scenes[i].cond,own:[...home]};scene();draw(true);$('s-'+i).focus()};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{st[b.dataset.k]=b.dataset.v;draw(true)});
+$('replay').onclick=()=>draw(true);
+const hand=e=>{const g=e.target.closest('.loan');if(!g)return;const i=+g.dataset.i;st.own[i]=(st.own[i]+1)%3;draw(false);$('cloth').querySelector(`[data-i="${i}"]`).focus()};
+$('cloth').onclick=hand;$('cloth').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hand(e)}};
+const boot=d=>{if(d&&d.own)st=d;scene();draw(false);let w=0;const ro=new ResizeObserver(()=>{const n=$('cloth').clientWidth;if(n!==w){w=n;draw(false)}});ro.observe($('cloth'))};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>st);hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script>
+</body>
+</html>

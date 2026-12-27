@@ -1,14 +1,16 @@
 # Course environment commands. `make` with no target prints this list.
 
-.PHONY: help up down status logs psql capstone redis reset
+.PHONY: help up down status logs psql votes votes-psql capstone redis reset
 
 help:
 	@echo "make up        start Postgres + Redis (first run seeds ~6.5M rows, takes minutes)"
 	@echo "make status    container health (postgres 'healthy' = seeded and ready)"
 	@echo "make logs      follow postgres logs (watch the seed happen on first boot)"
+	@echo "make votes     load real votes from the Tweede Kamer (SINCE=2026-06-01 for a smaller slice)"
+	@echo "make votes-psql  psql into the real votes"
 	@echo "make psql      psql into the seeded practice db (gym)"
 	@echo "make capstone  psql into YOUR db (capstone)"
-	@echo "make redis     redis-cli (unused until Phase 4)"
+	@echo "make redis     redis-cli (unused until the caching add-on)"
 	@echo "make down      stop containers (data survives)"
 	@echo "make reset     DESTROY all data and reseed from scratch"
 
@@ -30,6 +32,12 @@ logs:
 
 psql:
 	docker compose exec postgres psql -U student -d gym
+
+votes:
+	@SINCE="$(SINCE)" node tools/load-votes.mjs
+
+votes-psql:
+	docker compose exec postgres psql -U student -d votes
 
 capstone:
 	docker compose exec postgres psql -U student -d capstone

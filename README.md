@@ -5,8 +5,10 @@ session by Claude Code acting as tutor. One capstone — a voting tracker built
 on the Dutch parliament's open-data API — carried from raw SQL through to a
 deployed, monitored service.
 
-The tutor does not write the student's code. Gates are pass/fail. Solutions
-are deliberately absent from this repo.
+Four milestones, about 60 hours: **real votes → your database → your API →
+live.** Each session is one case of 45–60 minutes: a puzzle from real data, a
+visual that explains the idea, and code you write to crack it. The tutor
+doesn't write the solutions.
 
 ## Start a session
 
@@ -16,38 +18,37 @@ Open Claude Code in this repo and type:
 /course
 ```
 
-It reads `PROGRESS.md` and `REVIEW.md`, tells you where you are in three
-lines, and runs the session. `/course end` closes one out; `/course status`
-just says where you stand.
+It picks up where you left off, however long ago that was. `/course end` closes
+a session; `/course status` just says where you stand.
 
 ## The environment
 
-Requires Docker Desktop or OrbStack.
+Requires Docker Desktop or OrbStack, and Node 18+ for loading votes.
 
 ```sh
 make up        # Postgres 17 + Redis 7; first boot seeds ~6.5M rows (takes minutes)
 make status    # postgres "(healthy)" = seeded and ready
+make votes     # load real motions and votes
+make votes-psql  # query them
 make psql      # into the practice db (gym)
 make           # all commands
 ```
 
-Two databases: **gym** — pre-seeded practice data, big enough that bad
-queries visibly hurt — and **capstone**, empty until you design its schema.
+Three databases: **votes** (real data from the parliament), **gym** (seeded
+practice data, big enough that bad queries visibly hurt) and **capstone**,
+empty until you design its schema in milestone 2.
 Port clash? `cp .env.example .env` and edit.
 
 ## The files that matter
 
 | File | What |
 |---|---|
-| `CURRICULUM.md` | Full plan: phases, modules, what you'll learn/build, gates |
-| `PROGRESS.md` | Where you are; read first every session |
-| `REVIEW.md` | Spaced-repetition queue of things that wobbled |
-| `CLAUDE.md` | The tutor's standing orders (teaching rules live here) |
+| `PROGRESS.md` | Where you are, and the next first step |
+| `CURRICULUM.md` | The four milestones, their cases and finish lines |
+| `milestones/` | Session files (tutor) and your queries and notes |
+| `visuals/` | Interactive explainers; open them in a browser |
 | `capstone/` | The project brief and, over time, everything you build |
-| `phases/` | Exercises (tutor-written) and your work (student-written) |
-| `db/init/` | Schema + seed for the gym database |
-
-## First session
-
-`PROGRESS.md` → *Next session*. In short: `make up`, then
-`phases/phase-0-orientation/exercises/00-smoke-test.md`.
+| `REVIEW.md` | Ideas that come back when the project needs them |
+| `CLAUDE.md` | How the tutor teaches |
+| `tools/`, `db/init/` | Vote loader; practice database schema and seed |
+| `phases/` | Archive: your work from before the December 2026 restructure |
