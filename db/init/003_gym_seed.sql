@@ -2,7 +2,7 @@
 -- Takes a few minutes: it generates ~6.5M rows, because a 50-row table
 -- teaches you nothing about indexes.
 --
--- Deliberate properties of this data (you'll meet all of them in Phase 1):
+-- Deliberate properties of this data:
 --   * Only PK/UNIQUE indexes exist. Nothing else is indexed. Postgres does
 --     not index foreign key columns for you.
 --   * Skew: a few heavy users produce most plays; a few hit tracks dominate.

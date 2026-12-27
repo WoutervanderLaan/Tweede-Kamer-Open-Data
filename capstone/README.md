@@ -1,6 +1,6 @@
 # Capstone — Tweede Kamer voting tracker
 
-One project, carried through every phase: a backend that imports, stores, and
+One project, carried through every milestone: a backend that imports, stores, and
 serves the voting record of the Dutch House of Representatives — who voted for
 what, which motions passed by how much, and which parties actually vote
 together.
@@ -9,7 +9,7 @@ together.
 of time-varying relationships (MPs change parties; parties split) and messy
 official data.
 **Real external data:** the official parliamentary open-data API (below).
-**Real user:** you, at minimum. The Phase 3 API is designed so a React Native
+**Real user:** you, at minimum. The milestone 3 API is designed so a React Native
 client could sit on it — your home turf, their backend. Er, _your_ backend.
 
 ## The data source
@@ -65,7 +65,7 @@ Note the shape that repeats: an entity, its seats, and separate sets for
 _person-held_ and _vacant_ seats. Both `Fractie` and `Commissie` model
 membership that way. That is the API telling you how it thinks about
 time-varying relationships — and it is a decision you will have to make
-yourself in Module 1.6.
+yourself in milestone 2.
 
 Useful properties of this dataset, discovered the hard way by everyone who
 touches it: votes are usually recorded _per party_ with seat counts, not per
@@ -74,13 +74,11 @@ are inconsistently filled. All of that is modelling material, not noise.
 
 ## What gets built here, when
 
-| Phase | Artifact in this directory                                                                                      |
-| ----- | --------------------------------------------------------------------------------------------------------------- |
-| 1.6   | `schema/` — your DDL, designed from scratch; `QUESTIONS.md` — five non-obvious questions the schema must answer |
-| 2.1   | `importer/` — Python, `httpx` + `psycopg`, re-runnable upserts                                                  |
-| 2.2   | `api/` — Django project adopting your schema                                                                    |
-| 3.x   | the API contract (written first), then DRF implementation + auth                                                |
-| 4.x   | Dockerfile, live deploy, `OPERATIONS.md`, nightly Celery import                                                 |
-| 5.x   | the test suite that guards all of it                                                                            |
+| Milestone | Artifact in this directory |
+| --------- | -------------------------- |
+| 2 | `schema/` (your DDL) and `importer/` (Python, `httpx` + `psycopg`, re-runnable upserts) |
+| 3 | `api/`: the contract, then Django + DRF over your schema, with tests |
+| 4 | Dockerfile, live deploy, `OPERATIONS.md`, daily import |
+| Add-ons | auth, background jobs, caching |
 
 Nothing in this directory is scaffolded for you. That's the point.

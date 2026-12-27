@@ -4,7 +4,7 @@
 # ~6.5M rows. That takes a few minutes on first boot only. Watch progress
 # with `make logs`; `make status` shows health.
 #
-#   gym       — pre-seeded practice database for Phase 1 drills
+#   gym       — pre-seeded practice database, big enough to be slow
 #   capstone  — empty; you design and build this one yourself
 #
 # Port clash with a local Postgres? Copy .env.example to .env and change
@@ -41,7 +41,7 @@ services:
       start_period: 10s
 
   redis:
-    # Unused until Phase 4 (caching, Celery). It costs nothing to have it up.
+    # Unused until the Celery and caching add-ons. It costs nothing to have it up.
     image: redis:7-alpine
     ports:
       - "${REDIS_PORT:-6379}:6379"

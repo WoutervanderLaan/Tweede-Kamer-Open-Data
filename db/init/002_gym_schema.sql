@@ -1,5 +1,5 @@
--- The "gym": a fictional music-streaming service. All Phase 1 drills run
--- against this database.
+-- The "gym": a fictional music-streaming service. Used when a
+-- lesson needs a table big enough to be slow (milestone 3).
 --
 -- You did not design this schema, and that is deliberate: reading a schema
 -- you didn't write is half the job. Explore it with \dt and \d <table>.
